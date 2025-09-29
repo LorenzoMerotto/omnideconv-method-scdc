@@ -1,0 +1,14 @@
+Bootstrap: docker
+From: lorenzomerotto/omnideconv-scdc:0.1.0
+
+
+%help
+    SCDC container for omnideconv.
+
+
+%labels
+    org.opencontainers.image.title "omnideconv-method-scdc"
+
+
+%runscript
+    exec scdc-run "$@"

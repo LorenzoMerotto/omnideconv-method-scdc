@@ -1,0 +1,46 @@
+name: build-and-push
+on:
+  push:
+    tags: ["v0.1.0"]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set tag
+        run: echo "TAG=${GITHUB_REF_NAME#v}" >> $GITHUB_ENV
+
+      - name: Login to Docker Hub
+        uses: docker/login-action@v3
+        with:
+          username: ${{ secrets.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+
+      - name: Build and push
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          push: true
+          build-args: |
+            DWLS_GITHUB_REF=v${{ env.TAG }}
+          tags: |
+            lorenzomerotto/omnideconv-scdc:${{ env.TAG }}
+            lorenzomerotto/omnideconv-scdc:latest
+
+      # Optional: produce a SIF artifact
+      - name: Install Apptainer
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y apptainer
+
+      - name: Build SIF from Docker image
+        run: |
+          apptainer pull omnideconv-scdc.sif docker://lorenzomerotto/omnideconv-scdc:${{ env.TAG }}
+
+      - name: Upload SIF artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: omnideconv-scdc-${{ env.TAG }}.sif
+          path: omnideconv-scdc.sif

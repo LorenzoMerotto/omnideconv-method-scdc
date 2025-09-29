@@ -1,0 +1,6 @@
+.git
+.github
+out
+**/__pycache__
+**/*.Rhistory
+**/*.Rproj.user
