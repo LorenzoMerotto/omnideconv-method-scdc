@@ -5,11 +5,15 @@ SHELL ["/bin/bash","-lc"]
 
 
 RUN micromamba install -y -n base -c conda-forge -c bioconda \
-    r-base=4.3.* r-essentials r-devtools r-optparse r-data.table r-matrix \
-    r-rcpp r-biobase r-nnls \
-    openjdk>=11 r-ape \
-    git libxml2 libcurl openssl make gxx_linux-64 \
+    r-base=4.3.* \
+    r-devtools r-optparse r-data.table r-matrix r-rcpp r-nnls r-ape \
+    bioconductor-biobase bioconductor-biocgenerics bioconductor-annotationdbi \
+    r-pkgmaker r-biocmanager r-checkmate \
+    r-l1pack r-reshape r-reshape2 r-cowplot r-pheatmap \
+    openjdk>=11 \
+    git libxml2 libcurl openssl make gxx_linux-64 pkg-config \
  && micromamba clean -a -y
+
 
 
 ENV PATH="/opt/conda/bin:${PATH}"

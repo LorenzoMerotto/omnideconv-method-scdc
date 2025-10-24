@@ -2,4 +2,5 @@ out/
 *.sif
 *.Rhistory
 .Rproj.user/
+.out/
 .DS_Store

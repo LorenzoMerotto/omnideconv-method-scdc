@@ -67,4 +67,3 @@ T cell CD4
 T cell CD4
 T cell CD8
 T cell CD8
-T cell CD4

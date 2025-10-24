@@ -11,7 +11,6 @@ run:
 		-v $(PWD)/example_data:/data:ro \
 		-v $(PWD)/out:/out \
 		$(IMAGE):$(TAG) \
-		run_deconvolution \
 		--bulk /data/bulk.tsv \
 		--single_cell_object /data/sc_counts.tsv \
 		--cell_type_annotations /data/cell_annotations.tsv \
