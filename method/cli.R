@@ -95,10 +95,24 @@ get_single_cell_expression_set <- function(single_cell_matrix, batch_ids, genes,
   ))
 }
 
+args <- commandArgs(trailingOnly = TRUE)
+usage <- function(){
+  cat("Usage: scdc-run <command> [options]")
+  cat("Commands:")
+  cat(" run_deconvolution Run SCDC deconvolution (one-step)")
+}
+
+
+if (length(args) == 0) { usage(); quit(status = 1) }
+
+
+command <- args[1]
+sub_args <- if (length(args) > 1) args[-1] else character(0)
 
 # -------------------------
 # run_deconvolution
 # -------------------------
+
 option_list <- list(
   make_option(c("--bulk"), type = "character", help = "TSV genes×samples; first column gene"),
   make_option(c("--single_cell_object"), type = "character", help = "Path(s) to single-cell counts TSV genes×cells; comma-separated for multiple"),
@@ -130,10 +144,9 @@ option_list <- list(
   make_option(c("--verbose"), action = "store_true", default = FALSE, help = "Verbose output [default: %default]")
 )
 
-parser <- OptionParser(option_list = option_list,
-                       usage = "usage: scdc-run [options]",
-                       add_help_option = TRUE)
-opt <- parse_args(parser)
+parser <- OptionParser(option_list = option_list)
+opt <- parse_args(parser,
+                  args=sub_args)
 
 
 if (length(opt$args) > 0) {
